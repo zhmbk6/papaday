@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09110f" />
+  <title>Туған күніңізбен, Әке</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Intro Overlay -->
+  <div class="intro" id="intro">
+    <div class="intro-noise"></div>
+    <div class="intro-glow intro-glow-1"></div>
+    <div class="intro-glow intro-glow-2"></div>
+
+    <div class="intro-content">
+      <p class="intro-small reveal-onload">Бүгін ерекше күн</p>
+      <h1 class="reveal-onload delay-1">
+        Бұл сайт —
+        <span>Әкеме.</span>
+      </h1>
+
+      <p class="intro-text reveal-onload delay-2">
+        Күнделікті айтыла бермейтін,
+        бірақ жүректе әрқашан болатын сөздер...
+      </p>
+
+      <button class="intro-btn reveal-onload delay-3" id="enterBtn">
+        <span>Ашу</span>
+        <span class="btn-circle">→</span>
+      </button>
+
+      <p class="intro-note reveal-onload delay-4">
+        Музыка батырманы басқанда қосылады
+      </p>
+    </div>
+  </div>
+
+  <!-- Fixed background ambience -->
+  <div class="page-noise"></div>
+  <canvas id="sparkCanvas"></canvas>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="audio/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <audio id="voiceAudio" preload="metadata">
+    <source src="audio/voice.m4a" type="audio/mpeg" />
+  </audio>
+
+  <!-- Music control -->
+  <button class="music-toggle" id="musicToggle" aria-label="Музыканы қосу немесе өшіру">
+    <span id="musicIcon">♫</span>
+  </button>
+
+  <!-- Hero -->
+  <header class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-particles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="hero-content">
+      <p class="section-kicker reveal">Әкеме арналған</p>
+
+      <h2 class="hero-title reveal delay-a">
+        Туған күніңізбен,
+        <span>Әке.</span>
+      </h2>
+
+      <p class="hero-subtitle reveal delay-b">
+        Сіз мен үшін әрдайым
+        <strong id="rotatingWord">Тірек</strong>
+      </p>
+
+      <p class="hero-copy reveal delay-c">
+        Бұл жерде мен сізге деген алғысымды,
+        құрметімді және жүрегімдегі ең жылы тілектерімді
+        жинап қойдым.
+      </p>
+
+      <div class="hero-actions reveal delay-d">
+        <button class="ghost-btn" id="startJourneyBtn">Оқуды бастау</button>
+      </div>
+    </div>
+
+    <div class="hero-bottom-line">
+      <span></span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Letter -->
+    <section class="section section-letter" id="letter">
+      <div class="container narrow">
+        <p class="section-kicker reveal">01 / Хат</p>
+
+        <h2 class="section-title reveal">
+          Кейде ең маңызды сөздер
+          <span>үнсіз қалып қояды.</span>
+        </h2>
+
+        <div class="letter-wrap reveal">
+          <div class="letter-paper">
+            <p class="letter-salute">Әке,</p>
+
+            <p class="letter-line">
+              Сізге көп нәрсені күнделікті айта бермесем де,
+              сіздің біз үшін жасаған әрбір еңбегіңізді бағалаймын.
+              Үйдің тыныштығы, отбасының сенімі, баланың арқа сүйер
+              адамы болу — оңай нәрсе емес.
+            </p>
+
+            <p class="letter-line">
+              Бала кезімнен бері сізден көп нәрсе үйрендім.
+              Кейде сөзіңізден, кейде үнсіз еңбегіңізден,
+              кейде тек жанымызда жүргеніңіздің өзінен.
+            </p>
+
+            <p class="letter-line">
+              Бүгін мен сізге бір ғана нәрсені анық айтқым келеді:
+              сіздің бар болғаныңыздың өзі — мен үшін үлкен бақыт.
+            </p>
+
+            <div class="signature-block">
+              <span class="signature-line"></span>
+              <p>Ұлыңыздан</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="section quote-strip">
+      <div class="quote-line"></div>
+      <blockquote class="reveal">
+        «Әкенің маңызын есейгенде тереңірек түсінеді екенсің.»
+      </blockquote>
+      <div class="quote-line"></div>
+    </section>
+
+    <!-- Values -->
+    <section class="section section-values">
+      <div class="container">
+        <p class="section-kicker reveal">02 / Сізден үйренгенім</p>
+
+        <div class="title-row">
+          <h2 class="section-title reveal">
+            Сіз үйреткен өмір бойы бірге алып
+            <span>жүретін сабақтар.</span>
+          </h2>
+
+          <p class="section-desc reveal">
+            Кейбір дүниелерді адамға ешкім арнайы үйретпейді —
+            ол оны жақын адамының өмірінен көреді.
+          </p>
+        </div>
+
+        <div class="value-grid">
+          <article class="value-card reveal">
+            <div class="gloss"></div>
+            <span class="value-number">01</span>
+            <h3>Жауапкершілік</h3>
+            <p>Не бастасаң да, соңына дейін жеткізу.</p>
+          </article>
+
+          <article class="value-card reveal">
+            <div class="gloss"></div>
+            <span class="value-number">02</span>
+            <h3>Еңбек</h3>
+            <p>Нәтиженің артында көрінбейтін көп еңбек тұрады.</p>
+          </article>
+
+          <article class="value-card reveal">
+            <div class="gloss"></div>
+            <span class="value-number">03</span>
+            <h3>Сабыр</h3>
+            <p>Қиындықта асықпай, салмақпен әрекет ету.</p>
+          </article>
+
+          <article class="value-card reveal">
+            <div class="gloss"></div>
+            <span class="value-number">04</span>
+            <h3>Қамқорлық</h3>
+            <p>Жақсы көруді сөзбен ғана емес, іспен білдіру.</p>
+          </article>
+
+          <article class="value-card reveal">
+            <div class="gloss"></div>
+            <span class="value-number">05</span>
+            <h3>Отбасы</h3>
+            <p>Отбасы үшін тірек болу — үлкен мәртебе.</p>
+          </article>
+
+          <article class="value-card reveal">
+            <div class="gloss"></div>
+            <span class="value-number">06</span>
+            <h3>Сөзде тұру</h3>
+            <p>Сенім деген — адамдағы ең бағалы қасиеттердің бірі.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memory timeline -->
+    <section class="section section-memories">
+      <div class="container">
+        <p class="section-kicker reveal">03 / Естеліктер</p>
+
+        <h2 class="section-title reveal">
+          Уақыт өтеді.
+          <span>Естелік қалады.</span>
+        </h2>
+
+        <div class="memory-list">
+          <article class="memory-card reveal">
+            <div class="memory-dot"></div>
+            <div class="memory-body">
+              <p class="memory-tag">Балалық шақ</p>
+              <h3>Алғашқы жылы естеліктер</h3>
+              <p>
+                Ең бала кезімнен есімде қалғаны алғаш үлкен үйде 
+                велосипед айдап үйреткеніңіз
+              </p>
+            </div>
+          </article>
+
+          <article class="memory-card reveal">
+            <div class="memory-dot"></div>
+            <div class="memory-body">
+              <p class="memory-tag">Есейгенде</p>
+              <h3>Кейін түсінгенім </h3>
+              <p>
+                Сіз мені жамандықтан тиып,
+                жақсы жолға түсірген екенсіз.
+              </p>
+            </div>
+          </article>
+
+          <article class="memory-card reveal">
+            <div class="memory-dot"></div>
+            <div class="memory-body">
+              <p class="memory-tag">Бүгін</p>
+              <h3>Ең үлкен бақыт</h3>
+              <p>
+                Бүгін мен үшін ең маңыздысы —
+                сіздің аман-есен ортамызда жүргеніңіз.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section section-gallery">
+      <div class="container">
+        <p class="section-kicker reveal">04 / Бізден естелік</p>
+
+        <div class="title-row">
+          <h2 class="section-title reveal">
+            Бірнеше фото.
+            <span>Бір өмірдің бөлшектері.</span>
+          </h2>
+
+          <p class="section-desc reveal">
+            Фотоларды бассаңыз, толық экранда ашылады.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <button class="gallery-item item-a reveal" data-image="images/dad1.jpg">
+            <img src="images/dad1.jpg" alt="Фото 1" />
+            <span>01</span>
+          </button>
+
+          <button class="gallery-item item-b reveal" data-image="images/dad2.jpg">
+            <img src="images/dad2.jpg" alt="Фото 2" />
+            <span>02</span>
+          </button>
+
+          <button class="gallery-item item-c reveal" data-image="images/dad3.jpg">
+            <img src="images/dad3.jpg" alt="Фото 3" />
+            <span>03</span>
+          </button>
+
+          <button class="gallery-item item-d reveal" data-image="images/dad4.jpg">
+            <img src="images/dad4.jpg" alt="Фото 4" />
+            <span>04</span>
+          </button>
+
+          <button class="gallery-item item-e reveal" data-image="images/dad5.jpg">
+            <img src="images/dad5.jpg" alt="Фото 5" />
+            <span>05</span>
+          </button>
+
+          <button class="gallery-item item-f reveal" data-image="images/dad6.jpg">
+            <img src="images/dad6.jpg" alt="Фото 6" />
+            <span>06</span>
+          </button>
+          
+          <button class="gallery-item item-g reveal" data-image="images/dad7.jpg">
+    <img src="images/dad7.jpg" alt="Фото 7" />
+    <span>07</span>
+</button>
+
+<button class="gallery-item item-h reveal" data-image="images/dad8.jpg">
+    <img src="images/dad8.jpg" alt="Фото 8" />
+    <span>08</span>
+</button>
+
+<button class="gallery-item item-i reveal" data-image="images/dad9.jpg">
+    <img src="images/dad9.jpg" alt="Фото 9" />
+    <span>09</span>
+</button>
+
+<button class="gallery-item item-j reveal" data-image="images/dad10.jpg">
+    <img src="images/dad10.jpg" alt="Фото 10" />
+    <span>10</span>
+</button>
+
+<button class="gallery-item item-k reveal" data-image="images/dad11.jpg">
+    <img src="images/dad11.jpg" alt="Фото 11" />
+    <span>11</span>
+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightboxClose">×</button>
+      <img id="lightboxImage" src="" alt="Үлкейтілген фото" />
+    </div>
+
+    <!-- Voice -->
+    <section class="section section-voice">
+      <div class="container voice-layout">
+        <div class="voice-copy reveal">
+          <p class="section-kicker">05 / Дауыспен</p>
+          <h2 class="section-title">
+            Сізге деген
+            <span>жылы тілегім.</span>
+          </h2>
+
+          <p class="voice-desc">
+            Дауысын шығарып тыңдаңыз.
+          </p>
+        </div>
+
+        <button class="voice-player reveal" id="voiceBtn">
+          <div class="voice-main">
+            <span class="voice-play" id="voicePlayIcon">▶</span>
+
+            <div class="voice-texts">
+              <small>ДАУЫСТЫҚ ҚҰТТЫҚТАУ</small>
+              <strong id="voiceStatus">Тыңдау үшін басыңыз</strong>
+            </div>
+          </div>
+
+          <div class="wave">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Prayer -->
+    <section class="section section-prayer">
+      <div class="container narrow center">
+        <p class="section-kicker reveal">06 / Тілек</p>
+
+        <p class="arabic-line reveal">
+          اللَّهُمَّ بَارِكْ لَهُ فِي عُمْرِهِ وَصِحَّتِهِ وَرِزْقِهِ
+        </p>
+
+        <h2 class="section-title reveal">
+          Алла сізге ұзақ ғұмыр,
+          мықты денсаулық және
+          <span>берекелі өмір нәсіп етсін.</span>
+        </h2>
+
+        <p class="prayer-copy reveal">
+          Әр күніңіз тыныштыққа, қуанышқа және жақсылыққа толы болсын.
+          Бізге тірек болып аман-есен ортамызда жүре беріңіз.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Final -->
+  <footer class="finale" id="finale">
+    <div class="finale-bg"></div>
+    <div class="finale-overlay"></div>
+
+    <div class="finale-content">
+      <p class="finale-small reveal">Соңғы бір сөз</p>
+
+      <h2 class="reveal delay-a">
+        Мен сізбен
+        <span>мақтанамын, Әке.</span>
+      </h2>
+
+      <div class="finale-divider reveal delay-b"></div>
+
+      <p class="finale-wish reveal delay-c">Туған күніңізбен ❤️</p>
+      <p class="finale-from reveal delay-d">Ұлыңыздан</p>
+    </div>
+  </footer>
+
+  <!-- Фондық музыка -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="audio/music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Менің дауысым -->
+<audio id="voiceAudio" preload="metadata">
+    <source src="audio/voice.mp3" type="audio/mpeg">
+</audio>
+<!-- Фондық музыка -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="audio/music.mp3" type="audio/mpeg">
+</audio>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
