@@ -187,7 +187,7 @@ revealEls.forEach(el => observer.observe(el));
 // =======================
 // Lightbox
 // =======================
-document.querySelectorAll(".gallery-item").forEach(item => {
+document.querySelectorAll(".memory-photo").forEach(item => {
   item.addEventListener("click", () => {
     const image = item.getAttribute("data-image");
     lightboxImage.src = image;
@@ -298,3 +298,45 @@ function animateSparks() {
 animateSparks();
 
 window.addEventListener("resize", resizeCanvas);
+// =======================
+// Emotional finale
+// =======================
+
+const finaleSection =
+    document.querySelector(".finale");
+
+
+const finaleObserver =
+    new IntersectionObserver(
+        (entries) => {
+
+            entries.forEach((entry) => {
+
+                if (entry.isIntersecting) {
+
+                    finaleSection.classList.add(
+                        "show-final"
+                    );
+
+                    finaleObserver.unobserve(
+                        finaleSection
+                    );
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.35
+        }
+    );
+
+
+if (finaleSection) {
+
+    finaleObserver.observe(
+        finaleSection
+    );
+
+}

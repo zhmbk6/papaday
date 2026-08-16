@@ -590,11 +590,25 @@ main, .hero, .finale{
 /* ============================
    MEMORIES
 ============================ */
-.section-memories{
-  background:
-    linear-gradient(rgba(248,242,232,.88), rgba(248,242,232,.94)),
-    url("images/dad2.jpg") center / cover fixed;
+.section-memories {
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(190, 150, 95, 0.12),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(110, 135, 118, 0.14),
+            transparent 30%
+        ),
+        linear-gradient(
+            180deg,
+            #e5ddd0 0%,
+            #dce3da 100%
+        );
 }
+
 
 .memory-list{
   position:relative;
@@ -963,18 +977,38 @@ main, .hero, .finale{
 }
 
 .finale-bg{
-  position:absolute;
-  inset:0;
-  background:url("images/dad6.jpg") center / cover no-repeat;
-  transform:scale(1.08);
-}
+    position:absolute;
+    inset:0;
 
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(205, 170, 116, 0.16),
+            transparent 26%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(122, 145, 130, 0.12),
+            transparent 28%
+        ),
+        linear-gradient(
+            180deg,
+            #e8dccb 0%,
+            #ddd0bf 100%
+        );
+
+    transform:none;
+}
 .finale-overlay{
-  position:absolute;
-  inset:0;
-  background:
-    radial-gradient(circle at 50% 22%, rgba(255,242,216,.26), transparent 20%),
-    linear-gradient(180deg, rgba(250,244,234,.04), rgba(93,75,53,.46));
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,0.08),
+            rgba(255,255,255,0.18)
+        );
 }
 
 .finale-content{
@@ -1151,20 +1185,179 @@ main, .hero, .finale{
     grid-template-columns:1fr;
     gap:38px;
   }
+/* =================================
+   MEMORY GALLERY
+================================= */
 
-  .gallery-grid{
-    grid-template-columns:repeat(2,1fr);
-    grid-auto-rows:240px;
-  }
+.memory-gallery {
+    width: 100%;
 
-  .gallery-item{
-    grid-column:span 1 !important;
-    grid-row:span 1 !important;
-  }
+    display: flex;
+    flex-direction: column;
 
-  .item-a,.item-f{
-    grid-row:span 2 !important;
-  }
+    gap: 18px;
+}
+
+
+/* Екі фото қатар */
+
+.memory-row {
+    display: grid;
+
+    grid-template-columns:
+        1.15fr 0.85fr;
+
+    gap: 18px;
+}
+
+
+/* Келесі қатарда өлшемді ауыстырамыз */
+
+.memory-row.reverse {
+    grid-template-columns:
+        0.85fr 1.15fr;
+}
+
+
+/* Фото */
+
+.memory-photo {
+    position: relative;
+
+    width: 100%;
+
+    height: 440px;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background: #d8cdbd;
+
+    box-shadow:
+        0 15px 40px
+        rgba(72, 54, 35, 0.10);
+
+    cursor: pointer;
+}
+
+
+/* Үлкен фото */
+
+.memory-photo.featured {
+    height: 650px;
+}
+
+
+/* Соңғы фото */
+
+.memory-photo.final-photo {
+    height: 580px;
+}
+
+
+/* Сурет */
+
+.memory-photo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform 0.9s
+        cubic-bezier(.2,.8,.2,1);
+}
+
+
+/* Жеңіл қараңғылату */
+
+.memory-photo::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(25, 20, 15, 0.32),
+            transparent 45%
+        );
+
+    transition:
+        opacity 0.4s ease;
+}
+
+
+/* Фото номері */
+
+.memory-photo span {
+    position: absolute;
+
+    left: 22px;
+    bottom: 18px;
+
+    z-index: 2;
+
+    color: white;
+
+    font-size: 11px;
+
+    letter-spacing: 0.22em;
+}
+
+
+/* Hover */
+
+.memory-photo:hover img {
+    transform: scale(1.045);
+}
+
+
+.memory-photo:hover::after {
+    opacity: 0.65;
+}
+
+
+/* =================================
+   PHONE
+================================= */
+
+@media (max-width: 680px) {
+
+    .memory-gallery {
+        gap: 12px;
+    }
+
+
+    .memory-row,
+    .memory-row.reverse {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+
+    .memory-photo {
+        height: 380px;
+
+        border-radius: 14px;
+    }
+
+
+    .memory-photo.featured {
+        height: 520px;
+    }
+
+
+    .memory-photo.final-photo {
+        height: 500px;
+    }
+
+}
 }
 
 /* ============================
@@ -1549,16 +1742,7 @@ main, .hero, .finale{
 
 /* ЕСТЕЛІКТЕР */
 
-.section-memories {
-    background:
-        linear-gradient(
-            rgba(224, 218, 207, 0.90),
-            rgba(216, 226, 217, 0.94)
-        ),
 
-        url("images/dad2.jpg")
-        center / cover fixed;
-}
 
 
 /* ЕСТЕЛІК КАРТОЧКАЛАРЫ */
@@ -1779,4 +1963,251 @@ main, .hero, .finale{
 .hero-bottom-line span {
     background:
         rgba(55, 60, 56, 0.65);
+}
+/* =========================
+   FINALE TEXT FIX
+========================= */
+
+.finale-small {
+    color: #6f5a42;
+    opacity: 1;
+    text-shadow: none;
+}
+
+.finale h2 {
+    color: #333834;
+    opacity: 1;
+    text-shadow: none;
+}
+
+.finale h2 span {
+    color: #9b7040;
+    opacity: 1;
+}
+
+.finale-wish {
+    color: #3f443f;
+    opacity: 1;
+    text-shadow: none;
+}
+
+.finale-from {
+    color: #6f5a42;
+    opacity: 1;
+}
+
+.finale-divider {
+    background: #9b7040;
+    opacity: 0.45;
+}
+/* =================================
+   EMOTIONAL BREAK
+================================= */
+
+.emotion-break {
+    position: relative;
+
+    min-height: 90vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 100px 20px;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(189, 151, 96, 0.16),
+            transparent 30%
+        ),
+        linear-gradient(
+            180deg,
+            #e6dac8 0%,
+            #dce3da 100%
+        );
+
+    overflow: hidden;
+}
+
+
+.emotion-content {
+    width: min(850px, 100%);
+
+    text-align: center;
+}
+
+
+.emotion-small {
+    margin-bottom: 30px;
+
+    font-size: 11px;
+
+    letter-spacing: 0.32em;
+
+    text-transform: uppercase;
+
+    color: #79664e;
+}
+
+
+.emotion-title {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        clamp(
+            48px,
+            8vw,
+            95px
+        );
+
+    line-height: 0.98;
+
+    color: #353a37;
+}
+
+
+.emotion-title span {
+    color: #9c7240;
+
+    font-style: italic;
+}
+
+
+.emotion-second {
+    max-width: 620px;
+
+    margin:
+        40px auto 0;
+
+    font-size: 16px;
+
+    line-height: 1.9;
+
+    color:
+        rgba(
+            53,
+            58,
+            55,
+            0.72
+        );
+}
+
+
+.emotion-line {
+    width: 1px;
+    height: 80px;
+
+    margin:
+        45px auto;
+
+    background:
+        linear-gradient(
+            transparent,
+            #a47d4d,
+            transparent
+        );
+}
+
+
+.emotion-last {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 35px;
+
+    font-style: italic;
+
+    color: #876338;
+}
+
+
+@media (max-width: 680px) {
+
+    .emotion-break {
+        min-height: 100svh;
+
+        padding: 80px 18px;
+    }
+
+
+    .emotion-title {
+        font-size:
+            clamp(
+                45px,
+                14vw,
+                65px
+            );
+    }
+
+
+    .emotion-second {
+        font-size: 14px;
+    }
+
+}
+/* =========================
+   EMOTIONAL FINALE
+========================= */
+
+.finale-step {
+    opacity: 0;
+    transform: translateY(30px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+}
+
+
+/* 1 */
+
+.finale.show-final .step-1 {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition-delay: 0.2s;
+}
+
+
+/* 2 */
+
+.finale.show-final .step-2 {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition-delay: 0.9s;
+}
+
+
+/* 3 */
+
+.finale.show-final .step-3 {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition-delay: 1.7s;
+}
+
+
+/* 4 */
+
+.finale.show-final .step-4 {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition-delay: 2.3s;
+}
+
+
+/* 5 */
+
+.finale.show-final .step-5 {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition-delay: 2.9s;
 }
